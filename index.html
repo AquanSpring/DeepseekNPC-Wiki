@@ -3277,8 +3277,8 @@ body::before {
         <div class="notes-band">
           <article class="note-card">
             <h3 data-i18n="notes.single.name">单人与联动前提</h3>
-            <p>这个模组的设计重点就是单人体验，很多逻辑本来就不以多人兼容为目标。</p>
-            <p>辅助攻击之类的 DeepSeek 联动功能，通常以 DeepSeek 已入住、连接可用为前提；没满足前提时，页面里写的能力不代表当前世界一定已激活。</p>
+            <p>这个模组严格面向单人模式，不支持多人模式。</p>
+            <p>辅助攻击之类的 DeepSeek 联动功能以 DeepSeek 已入住为前提；聊天和记忆整理还需要可用的 API 配置与网络。没满足前提时，页面里写的能力不代表当前世界一定已激活。</p>
           </article>
 
           <article class="note-card">
@@ -3299,8 +3299,8 @@ body::before {
 
           <article class="note-card">
             <h3 data-i18n="notes.config.name">填写 Key 与接口配置</h3>
-            <p data-i18n="notes.config.d1">聊天、查 Wiki 和部分联动功能需要先在模组配置里填写 DeepSeek API Key，并保持网络畅通。</p>
-            <p data-i18n="notes.config.d2">配置完成后再进世界测试连接，避免因为空 Key 或网络问题导致 NPC 无法回复。</p>
+            <p data-i18n="notes.config.d1">聊天和依赖聊天接口的功能需要先在模组配置里填写 DeepSeek API Key，并保持网络畅通；查 Wiki 完全在本地完成，不需要 API Key，断网也能使用。</p>
+            <p data-i18n="notes.config.d2">配置完成后再进世界测试连接。使用中转站时可在“API 地址”填写接口地址，在“聊天模型”选择或填写带 deepseek 标识的模型名。</p>
           </article>
         </div>
       </section>
@@ -3380,7 +3380,7 @@ body::before {
             <h4>基本步骤</h4>
             <ol class="manual-steps">
               <li>安装并启用 Mod，进入单人世界。</li>
-              <li>打开模组配置，填写 DeepSeek API Key。接口地址固定为 https://api.deepseek.com，无需手动填写。</li>
+              <li>打开模组配置，填写 DeepSeek API Key。API 地址留空时使用官方 https://api.deepseek.com，使用中转站时再填写；聊天模型默认 deepseek-flash，可在“聊天模型”里刷新列表选择或手动填写带 deepseek 标识的模型名。</li>
               <li>等待“人工智能”和“花精灵”在附近出现，并为她们准备可用房屋。</li>
               <li>和“人工智能”对话，点击“检查连接”确认 API 可用，再进入聊天面板。</li>
               <li>第一次与“人工智能”互动时，如果玩家身上和附近都没有“小鱼干”，她会给出回声鲸召唤物。</li>
@@ -3392,9 +3392,9 @@ body::before {
             <h4>模型</h4>
             <div class="manual-table cols-3">
               <div class="manual-row manual-table-head"><span>模型</span><span>特点</span><span>建议场景</span></div>
-              <div class="manual-row"><strong>DeepSeek Flash</strong><span>当前版本使用 DeepSeek Flash，API 标识为 deepseek-flash；回复更快，适合日常聊天。</span><span>普通闲聊、短问答、陪伴体验。</span></div>
+              <div class="manual-row"><strong>DeepSeek Flash</strong><span>聊天模型在模组配置的“聊天模型”里设置，默认 deepseek-flash；使用中转站时可点“刷新模型列表”选择，也可以手动填写模型名。</span><span>模型名必须带 deepseek 标识；GPT、Claude 等其它模型会被拒绝。</span></div>
             </div>
-            <div class="manual-note">连接异常时，先确认 API Key 没有多余空格，并检查网络是否可用。网络较慢时可把回复等待时间调大。聊天面板中失败的回复可以重试，正在等待的回复可以取消。</div>
+            <div class="manual-note">连接异常时，先确认 API Key 没有多余空格，检查网络、API 地址和聊天模型名（必须带 deepseek 标识）。网络较慢时可把回复等待时间调大，回复被截断时可调高回复长度上限。聊天面板中失败的回复可以重试，正在等待的回复可以取消。</div>
           </div>
         </details>
 
@@ -3409,7 +3409,7 @@ body::before {
               <div class="manual-row"><strong>取消</strong><span>NPC 正在回复时中止本次回复。</span></div>
               <div class="manual-row"><strong>记忆</strong><span>可进行记忆管理</span></div>
               <div class="manual-row"><strong>重新生成</strong><span>对上一条回复的内容或回答失败再重新生成一次。</span></div>
-              <div class="manual-row"><strong>模型</strong><span>当前版本固定使用 DeepSeek Flash（API 标识：deepseek-flash）。</span></div>
+              <div class="manual-row"><strong>模型</strong><span>在模组配置的“聊天模型”里选择或填写，聊天面板不再提供模型下拉框。</span></div>
               <div class="manual-row"><strong>滚动聊天记录</strong><span>使用滚轮、鼠标左键拖动右侧滚动条来浏览较长的聊天记录。</span></div>
               <div class="manual-row"><strong>选择与复制历史文字</strong><span>在聊天记录中按住鼠标左键拖动选择文字（按 Ctrl+C可复制选中内容）。</span></div>
               <div class="manual-row"><strong>多行输入</strong><span>内容超过可见区域后，可用滚轮或输入框滚动条上下查看；方向键上/下会跨行移动光标。</span></div>
@@ -3462,7 +3462,7 @@ body::before {
           <summary data-i18n="manual.ch5.title">5. 查 Wiki 模式</summary>
           <div class="manual-chapter-content">
             <p>查 Wiki 模式使用随 Mod 打包的离线资料索引。它优先命中结构化资料和专门模块，再组织成游戏内可读的回答；它不依赖玩家与 NPC 的闲聊记忆。</p>
-            <p>查 Wiki 完全在本地完成，不调用外部 API，断网也能使用。</p>
+            <p>查 Wiki 完全在本地完成，不调用外部 API，不需要 API Key，断网也能使用。</p>
             <p>查 Wiki 不做上下文衔接：每次提问独立处理，不接上一句；退出地图再进入时会清空 Wiki 对话。</p>
             <p>口语化的说法（例如“咋拼出来”“打完给啥”）会由一个内置的本地小模型辅助判断该用哪个模块，不必刻意说规范词。</p>
             <div class="manual-table">
@@ -3619,11 +3619,13 @@ body::before {
           <div class="manual-chapter-content">
             <div class="manual-table cols-3">
               <div class="manual-row manual-table-head"><span>配置项</span><span>作用</span><span>建议</span></div>
-              <div class="manual-row"><strong>API Key</strong><span>连接 DeepSeek API 的密钥。</span><span>只在本机配置，不写入聊天内容。</span></div>
-              <div class="manual-row"><strong>接口地址</strong><span>固定为 https://api.deepseek.com。</span><span>不需要手动填写。</span></div>
+              <div class="manual-row"><strong>API Key</strong><span>连接 DeepSeek API（官方或中转站）的密钥。</span><span>只在本机配置，不写入聊天内容。</span></div>
+              <div class="manual-row"><strong>接口地址</strong><span>留空时使用官方 https://api.deepseek.com。</span><span>使用中转站时填写其 API 地址，通常以 /v1 结尾；只支持 http:// 或 https://。</span></div>
+              <div class="manual-row"><strong>聊天模型</strong><span>默认 deepseek-flash；可在配置里刷新中转站模型列表或手动填写。</span><span>模型名必须带 deepseek 标识，GPT 等其它模型会被拒绝。</span></div>
               <div class="manual-row"><strong>说话活跃度</strong><span>Temperature，范围 0 到 2。</span><span>默认 0.7；低一点更稳，高一点更活泼。</span></div>
               <div class="manual-row"><strong>清空所有 NPC 记忆</strong><span>危险操作，清空已载入玩家的聊天、摘要、关系画像和长期记忆。</span><span>只在确实要重置所有关系时使用。</span></div>
-              <div class="manual-row"><strong>回复等待时间</strong><span>请求超时时间，范围 5 到 120 秒。</span><span>默认 30 秒；网络慢时调高。</span></div>
+              <div class="manual-row"><strong>回复等待时间</strong><span>连接、首字或两次输出之间停顿的超时时间，范围 5 到 120 秒。</span><span>默认 30 秒；持续输出时总等待时间会更长，网络慢时调高。</span></div>
+              <div class="manual-row"><strong>回复长度上限</strong><span>单次回复最多生成的 token，范围 64 到 1024。</span><span>默认 320；数值越大回复可能越长，达到上限会提示可以继续接着说。</span></div>
               <div class="manual-row"><strong>聊天面板保留显示</strong><span>面板里显示最近多少条对话，范围 10 到 50。</span><span>默认 30 条。</span></div>
               <div class="manual-row"><strong>作弊模式</strong><span>影响物品浏览器生成、地图传送等。</span><span>正常游玩关闭，需要测试时开启。</span></div>
               <div class="manual-row"><strong>鼠标皮肤</strong><span>开关四帧动画鼠标替换。</span><span>默认开启，按个人习惯选择。</span></div>
@@ -3634,7 +3636,7 @@ body::before {
               <div class="manual-row"><strong>辅助攻击科幻滤镜</strong><span>关闭、简洁、完整三档 HUD。</span><span>默认完整；想清爽可选简洁或关闭。</span></div>
               <div class="manual-row"><strong>辅助攻击按钮</strong><span>可开启右键拖动，并配置 X/Y 坐标。</span><span>按钮挡 UI 时开启拖动。</span></div>
             </div>
-            <div class="manual-note">这个 Mod 按单人体验设计。对话记忆、宠物任务、花精灵草药园、回声鲸背包和辅助攻击都以本地玩家为核心，不面向多人同步规则。</div>
+            <div class="manual-note">这个 Mod 严格面向单人模式，不支持多人模式。对话记忆、宠物任务、花精灵草药园、回声鲸背包和辅助攻击都以本地玩家为核心。</div>
           </div>
         </details>
 
@@ -3644,7 +3646,9 @@ body::before {
             <div class="manual-table">
               <div class="manual-row manual-table-head"><span>问题</span><span>处理方式</span></div>
               <div class="manual-row"><strong>NPC 不入住</strong><span>准备合格房屋，等待系统重新尝试分配。两名城镇 NPC 都会尽量找房。</span></div>
-              <div class="manual-row"><strong>聊天失败</strong><span>检查 API Key、网络状态和等待时间。可在聊天面板中重试。</span></div>
+              <div class="manual-row"><strong>聊天失败</strong><span>检查 API Key、网络状态、API 地址、聊天模型名（必须带 deepseek 标识）和等待时间。可在聊天面板中重试。</span></div>
+              <div class="manual-row"><strong>想用中转站 / 自定义接口</strong><span>在模组配置的“API 地址”里填写中转站地址（留空为官方 https://api.deepseek.com），再到“聊天模型”里点“刷新模型列表”选择或手动填写带 deepseek 标识的模型名；只接受 DeepSeek 聊天模型。</span></div>
+              <div class="manual-row"><strong>回复被截断或太短</strong><span>回复长度由配置的“回复长度上限（token）”控制，默认 320，范围 64 到 1024；达到上限时回复末尾会提示可以继续接着说。</span></div>
               <div class="manual-row"><strong>Wiki 没查到</strong><span>换成更具体的物品名，或加上“配方”“掉落”“用途”“Boss”“钓鱼”等关键词。</span></div>
               <div class="manual-row"><strong>记忆想全部重来</strong><span>单个 NPC 用记忆面板重置；所有已载入玩家的 NPC 记忆用配置页“清空所有 NPC 记忆”。</span></div>
               <div class="manual-row"><strong>物品浏览器不能拿东西</strong><span>浏览不需要作弊；拿取、生成物品和地图右键传送需要开启作弊模式。</span></div>
@@ -3666,7 +3670,7 @@ body::before {
               <div class="manual-row"><strong>背包空间不足</strong><span>回声鲸钓鱼前至少需要 10 个鲸鱼背包空位；采掘或花精灵收获袋满了则需要取出或整理。</span></div>
               <div class="manual-row"><strong>夜明涂料在哪</strong><span>夜明涂料属于涂料/油漆类，物品浏览器里看“油漆工具 &gt; 油漆”；不要去普通“染料”分类找。</span></div>
               <div class="manual-row"><strong>肖像画能当光源吗</strong><span>两幅肖像画会在弱光下保持明亮显示，但不算房屋光源；需要房屋光源时放 Deepseek玩偶或花精灵人偶。</span></div>
-              <div class="manual-row"><strong>辅助攻击按钮不出现</strong><span>确认配置已开启、单人模式、人工智能已入住，且玩家没有打开地图或背包。</span></div>
+              <div class="manual-row"><strong>辅助攻击按钮不出现</strong><span>确认配置已开启、单人模式、人工智能已入住，且没有打开地图、背包、聊天或设置等界面，也没有正在与 NPC 对话。</span></div>
               <div class="manual-row"><strong>DeepSeek 的剑不出现</strong><span>确认人工智能附近约 90×90 格的搜索框内（每个方向约 45 格）有可攻击敌怪；同一名 DeepSeek 只会维持一把剑，没有目标时会自动收回。</span></div>
             </div>
             <div class="manual-note">DeepSeek 闲聊不是 Wiki；花精灵管理的是已建好的草药园；回声鲸挖矿需要目标物块和足够工具强度；回声鲸钓鱼环境在确认时锁定；战斗辅助是辅助工具，不保证替玩家完成战斗。</div>
@@ -3690,7 +3694,7 @@ body::before {
               <div class="manual-row"><strong>想要战斗瞄准辅助</strong><span>配置开启辅助攻击，再用按钮或默认 P 的“切换辅助攻击”快捷键开关；HUD 可在配置中调节。</span></div>
               <div class="manual-row"><strong>想装饰据点</strong><span>DeepSeek 肖像画、花精灵肖像画、Deepseek玩偶、花精灵人偶，以及两位伙伴的房屋布置。</span></div>
             </div>
-            <div class="manual-note">这个 Mod 的重点是单人世界中的陪伴、资料和轻量托管。它不追求多人同步，不替玩家完整托管战斗，也不把 NPC 做成无限制世界编辑器。</div>
+            <div class="manual-note">这个 Mod 的重点是单人世界中的陪伴、资料和轻量托管。它严格面向单人模式，不支持多人模式，也不替玩家完整托管战斗，不把 NPC 做成无限制世界编辑器。</div>
           </div>
         </details>
         </div>
@@ -3938,7 +3942,7 @@ const I18N_DATA = new Map([
   ['配置页中的危险操作，会清空已载入玩家保存的聊天记录、关系画像、摘要和长期记忆。', 'A dangerous operation in the config page; clears saved chat history, relationship profiles, summaries, and long-term memory for loaded players.'],
   // --- Manual Chapter 5: Wiki Mode ---
   ['查 Wiki 模式使用随 Mod 打包的离线资料索引。它优先命中结构化资料和专门模块，再组织成游戏内可读的回答；它不依赖玩家与 NPC 的闲聊记忆。', 'Wiki mode uses an offline data index bundled with the mod. It prioritizes hitting structured data and specialized modules, then organizes them into readable in-game answers; it does not rely on player-NPC chat memory.'],
-  ['查 Wiki 完全在本地完成，不调用外部 API，断网也能使用。', 'Wiki lookup runs entirely offline and never calls an external API, so it works without an internet connection.'],
+  ['查 Wiki 完全在本地完成，不调用外部 API，不需要 API Key，断网也能使用。', 'Wiki lookup runs entirely offline and never calls an external API; it needs no API Key and works without an internet connection.'],
   ['查 Wiki 不做上下文衔接：每次提问独立处理，不接上一句；退出地图再进入时会清空 Wiki 对话。', 'Wiki lookup keeps no context: every question stands on its own, follow-ups are not carried over, and the Wiki conversation is cleared when you re-enter a world.'],
   ['口语化的说法（例如“咋拼出来”“打完给啥”）会由一个内置的本地小模型辅助判断该用哪个模块，不必刻意说规范词。', 'A small built-in local model helps route colloquial phrasings (for example "how do I put it together" or "what does it give after the fight") to the right module, so you do not have to phrase questions formally.'],
   ['获取来源', 'Acquisition Sources'],
@@ -3983,7 +3987,7 @@ const I18N_DATA = new Map([
   ['作用', 'Effect'],
   ['建议', 'Recommendation'],
   ['API Key', 'API Key'],
-  ['连接 DeepSeek API 的密钥。', 'Key for connecting to the DeepSeek API.'],
+  ['连接 DeepSeek API（官方或中转站）的密钥。', 'Key for connecting to the DeepSeek API (official or relay).'],
   ['只在本机配置，不写入聊天内容。', 'Only configured locally; not written into chat content.'],
   ['危险操作，清空已载入玩家的聊天、摘要、关系画像和长期记忆。', 'Dangerous operation; clears chat, summaries, relationship profiles, and long-term memory for loaded players.'],
   ['只在确实要重置所有关系时使用。', 'Only use when you truly want to reset all relationships.'],
@@ -3996,7 +4000,7 @@ const I18N_DATA = new Map([
   ['回声鲸单次采掘上限', 'Echo Whale Mining Limit'],
   ['设为 0 会禁用派遣采掘。', 'Setting to 0 disables mining dispatch.'],
   ['辅助攻击按钮', 'Combat Assist Button'],
-  ['这个 Mod 按单人体验设计。对话记忆、宠物任务、花精灵草药园、回声鲸背包和辅助攻击都以本地玩家为核心，不面向多人同步规则。', 'This mod is designed for single-player experience. Dialogue memory, pet tasks, Flower Elf herb gardens, Echo Whale backpack, and combat assist all center on the local player and are not designed for multiplayer sync rules.'],
+  ['这个 Mod 严格面向单人模式，不支持多人模式。对话记忆、宠物任务、花精灵草药园、回声鲸背包和辅助攻击都以本地玩家为核心。', 'This mod is strictly for single-player; multiplayer is not supported. Dialogue memory, pet tasks, Flower Elf herb gardens, Echo Whale backpack, and combat assist all center on the local player.'],
   // --- Manual Chapter 12: FAQ ---
   ['聊天失败', 'Chat Failed'],
   ['Wiki 没查到', 'Wiki Not Found'],
@@ -4021,7 +4025,7 @@ const I18N_DATA = new Map([
   ['背包空间不足', 'Not Enough Backpack Space'],
   ['回声鲸钓鱼前至少需要 10 个鲸鱼背包空位；采掘或花精灵收获袋满了则需要取出或整理。', 'Echo Whale needs at least 10 empty backpack slots before fishing; if mining storage or Flower Elf harvest bag is full, withdraw or sort items.'],
   ['辅助攻击按钮不出现', 'Combat Assist Button Not Showing'],
-  ['确认配置已开启、单人模式、人工智能已入住，且玩家没有打开地图或背包。', 'Confirm config is enabled, the game is in single-player mode, the AI companion is housed, and the player hasn\'t opened the map or inventory.'],
+  ['确认配置已开启、单人模式、人工智能已入住，且没有打开地图、背包、聊天或设置等界面，也没有正在与 NPC 对话。', 'Confirm config is enabled, the game is in single-player mode, the AI companion is housed, and the map, inventory, chat, or settings UI is not open and you are not talking to an NPC.'],
   ['DeepSeek 的剑不出现', 'DeepSeek\'s Sword Not Appearing'],
   ['确认人工智能附近约 90×90 格的搜索框内（每个方向约 45 格）有可攻击敌怪；同一名 DeepSeek 只会维持一把剑，没有目标时会自动收回。', 'Confirm there are attackable enemies within an approximately 90×90-tile search box centered on the AI (about 45 tiles in each direction); each DeepSeek maintains only one sword, which retracts when no target is present.'],
   ['DeepSeek 闲聊不是 Wiki；花精灵管理的是已建好的草药园；回声鲸挖矿需要目标物块和足够工具强度；回声鲸钓鱼环境在确认时锁定；战斗辅助是辅助工具，不保证替玩家完成战斗。', 'DeepSeek chat is not a Wiki; Flower Elf manages existing herb gardens; Echo Whale mining needs target blocks and sufficient tool power; Echo Whale fishing environment is locked on confirm; combat assist is a helper tool and doesn\'t guarantee winning fights for the player.'],
@@ -4141,8 +4145,8 @@ const I18N_EXTRA_DATA = new Map([
   [`商人处购买，价格 25 金`, `Bought from the Merchant for 25 gold`],
   [`和 Deepseek玩偶同规格的可放置发光人偶，体积为 5x6 格，也会作为房屋光源计入需求。`, `A placeable glowing doll with the same specs as the Deepseek Doll, 5x6 tiles in size, also counting as a house light source.`],
   [`最后这些边界很重要。它们不是限制页面观感的东西，但对实际体验会有直接影响。`, `These boundaries matter. They are not visual limitations of the page; they directly affect the actual experience.`],
-  [`这个模组的设计重点就是单人体验，很多逻辑本来就不以多人兼容为目标。`, `This mod is designed around single-player experience, and much of its logic does not target multiplayer compatibility.`],
-  [`辅助攻击之类的 DeepSeek 联动功能，通常以 DeepSeek 已入住、连接可用为前提；没满足前提时，页面里写的能力不代表当前世界一定已激活。`, `DeepSeek-linked features such as combat assist usually require DeepSeek to be housed and the connection to be available. If those prerequisites are unmet, listed abilities do not mean they are active in the current world.`],
+  [`这个模组严格面向单人模式，不支持多人模式。`, `This mod is strictly for Terraria single-player; multiplayer is not supported.`],
+  [`辅助攻击之类的 DeepSeek 联动功能以 DeepSeek 已入住为前提；聊天和记忆整理还需要可用的 API 配置与网络。没满足前提时，页面里写的能力不代表当前世界一定已激活。`, `DeepSeek-linked features such as combat assist require DeepSeek to be housed; chat and memory processing also need a working API configuration and network. When the prerequisites are not met, the capabilities described here are not necessarily active in your world.`],
   [`物品浏览器、地图右键传送这类内容更偏工具 / 测试用途，其中地图右键传送需要配置中的作弊模式。`, `The item browser and map right-click teleport are more tool/testing oriented. Map right-click teleport requires cheat mode in config.`],
   [`它们存在的意义是提高单人世界的整理效率，不是把整个模组做成纯测试面板。`, `Their purpose is to improve organization efficiency in single-player worlds, not to turn the whole mod into a pure testing panel.`],
   [`回声鲸执行采掘或钓鱼任务时，不能同时当坐骑使用；Boss 在场时也不会载玩家。`, `Echo Whale cannot be used as a mount while mining or fishing, and it will not carry the player while a boss is present.`],
@@ -4310,8 +4314,8 @@ const I18N_EXTRA_DATA = new Map([
   [`Temperature，范围 0 到 2。`, `Temperature, range 0 to 2.`],
   [`默认 0.7；低一点更稳，高一点更活泼。`, `Default 0.7. Lower is steadier; higher is livelier.`],
   [`回复等待时间`, `Reply Timeout`],
-  [`请求超时时间，范围 5 到 120 秒。`, `Request timeout, range 5 to 120 seconds.`],
-  [`默认 30 秒；网络慢时调高。`, `Default 30 seconds; raise it when the network is slow.`],
+  [`连接、首字或两次输出之间停顿的超时时间，范围 5 到 120 秒。`, `Timeout for connecting, the first token, or the gap between output chunks, range 5 to 120 seconds.`],
+  [`默认 30 秒；持续输出时总等待时间会更长，网络慢时调高。`, `Default 30 seconds; during continuous streaming the total wait can be longer. Raise it on slow networks.`],
   [`作弊模式`, `Cheat Mode`],
   [`影响物品浏览器生成、地图传送等。`, `Affects item browser generation, map teleport, and similar features.`],
   [`正常游玩关闭，需要测试时开启。`, `Keep off for normal play; enable when testing.`],
@@ -4360,7 +4364,7 @@ const I18N_EXTRA_DATA = new Map([
   [`夜明涂料属于涂料/油漆类，物品浏览器里看“油漆工具 > 油漆”；不要去普通“染料”分类找。`, `Illuminant Coating belongs to paint/coating items. In the item browser, check "Paint Tools > Paint" instead of the normal "Dyes" category.`],
   [`肖像画能当光源吗`, `Can Portraits Count as Lights?`],
   [`两幅肖像画会在弱光下保持明亮显示，但不算房屋光源；需要房屋光源时放 Deepseek玩偶或花精灵人偶。`, `Both portraits stay bright in low light, but they do not count as house light sources. Use the Deepseek Doll or Flower Elf Doll when you need a house light source.`],
-  [`这个 Mod 的重点是单人世界中的陪伴、资料和轻量托管。它不追求多人同步，不替玩家完整托管战斗，也不把 NPC 做成无限制世界编辑器。`, `The focus of this mod is companionship, information, and light delegation in a single-player world. It does not pursue multiplayer sync, does not fully automate combat for the player, and does not turn NPCs into unrestricted world editors.`],
+  [`这个 Mod 的重点是单人世界中的陪伴、资料和轻量托管。它严格面向单人模式，不支持多人模式，也不替玩家完整托管战斗，不把 NPC 做成无限制世界编辑器。`, `The focus of this mod is companionship, information, and light delegation in a single-player world. It is strictly for single-player and does not support multiplayer; it does not fully automate combat for the player, and does not turn NPCs into unrestricted world editors.`],
   // --- Echo Whale region crew & 2.1 refresh ---
   [`一个围绕玩家展开的单人陪伴型 Terraria 模组。DeepSeek 负责聊天、记忆、离线 Wiki、自动召唤剑和战斗联动，花精灵负责药草园，回声鲸负责分区采掘、钓鱼与捡物，把陪伴感和工具感真正捏在一起。`, `A single-player companion Terraria mod built around the player. DeepSeek handles chat, memory, offline Wiki, auto-sword, and combat integration. Flower Elf manages herb gardens. Echo Whale handles region-based mining, fishing, and item pickup — weaving companionship and utility together.`],
   [`派遣挖矿时是主鲸 + 3 只小鲸的四人小队，各自在一片 96×96 格作业区里采集，飞过的地方还会点亮小地图。`, `When dispatched to mine, the main whale and three helpers form a four-whale crew, each working its own 96×96-tile region; their flight also lights up the minimap.`],
@@ -4380,10 +4384,10 @@ const I18N_EXTRA_DATA = new Map([
   [`确认放入镐子或钻头、目标是实体物块或生命水晶/宝石/琥珀这类特殊资源、工具强度足够，且采掘上限没有设为 0。`, `Confirm a pickaxe or drill is placed, the target is a solid block or a special resource such as a Life Crystal, gem, or Amber, tool power is sufficient, and the mining limit is not 0.`],
   [`四只鲸为什么不在一起挖`, `Why Don't the Four Whales Mine Together?`],
   [`挖矿是分区作业：每只鲸只在自己租下的 96×96 格区域里采集，四只鲸会分散到不同区域；一片采空后会自动换区。`, `Mining uses region leases: each whale mines only within its own 96×96-tile region, so the four whales spread across different areas; when a region is exhausted they automatically move on.`],
-  [`当前版本使用 DeepSeek Flash，API 标识为 deepseek-flash；回复更快，适合日常聊天。`, `The current version uses DeepSeek Flash (API model ID: deepseek-flash); it provides faster replies for everyday chat.`],
-  [`普通闲聊、短问答、陪伴体验。`, `Everyday chat, short Q&A, companion experience.`],
+  [`聊天模型在模组配置的“聊天模型”里设置，默认 deepseek-flash；使用中转站时可点“刷新模型列表”选择，也可以手动填写模型名。`, `Set the chat model under "Chat Model" in mod config; the default is deepseek-flash. With a relay, click "Refresh Models" to pick from the list or type a model name manually.`],
+  [`模型名必须带 deepseek 标识；GPT、Claude 等其它模型会被拒绝。`, `The model name must contain deepseek; other models such as GPT or Claude are rejected.`],
   [`模型`, `Model`],
-  [`当前版本固定使用 DeepSeek Flash（API 标识：deepseek-flash）。`, `The current version uses DeepSeek Flash (API model ID: deepseek-flash).`],
+  [`在模组配置的“聊天模型”里选择或填写，聊天面板不再提供模型下拉框。`, `Choose or enter the model under "Chat Model" in mod config; the chat panel no longer provides a model dropdown.`],
   [`四人小队`, `Four-Whale Crew`],
   [`作业区`, `Work Region`],
   [`搜索与换区`, `Search & Relocation`],
@@ -4404,14 +4408,14 @@ const I18N_EXTRA_DATA = new Map([
   [`物品浏览器负责搜索、分类、排序和快速查看，适合测试、查物品和整理思路。`, `The item browser supports searching, categorizing, sorting, and quick viewing — useful for testing, looking up items, and organizing ideas.`],
   [`让ai代入角色，进行角色扮演`, `Let the AI role-play the character`],
   [`重铸时可以直接选择目标词缀，并自动持续重铸直到命中。`, `Choose a target modifier in the reforge UI and automatically keep reforging until it hits.`],
-  [`聊天、查 Wiki 和部分联动功能需要先在模组配置里填写 DeepSeek API Key，并保持网络畅通。`, `Chat, Wiki lookup, and some linked features require filling in your DeepSeek API Key in mod config and keeping the network available.`],
-  [`配置完成后再进世界测试连接，避免因为空 Key 或网络问题导致 NPC 无法回复。`, `After configuring, test the connection in-world to avoid NPC unresponsiveness due to an empty key or network issues.`],
-  [`打开模组配置，填写 DeepSeek API Key。接口地址固定为 https://api.deepseek.com，无需手动填写。`, `Open mod config and fill in your DeepSeek API Key. The endpoint is fixed at https://api.deepseek.com and does not need to be entered manually.`],
-  [`连接异常时，先确认 API Key 没有多余空格，并检查网络是否可用。网络较慢时可把回复等待时间调大。聊天面板中失败的回复可以重试，正在等待的回复可以取消。`, `If the connection fails, first confirm the API Key has no extra spaces and check that the network is available. On slow networks, increase the response timeout. Failed replies in the chat panel can be retried; pending replies can be cancelled.`],
+  [`聊天和依赖聊天接口的功能需要先在模组配置里填写 DeepSeek API Key，并保持网络畅通；查 Wiki 完全在本地完成，不需要 API Key，断网也能使用。`, `Chat and features that depend on the chat API require a DeepSeek API Key in mod config and a working network; Wiki lookup runs entirely offline, needs no API Key, and works without internet.`],
+  [`配置完成后再进世界测试连接。使用中转站时可在“API 地址”填写接口地址，在“聊天模型”选择或填写带 deepseek 标识的模型名。`, `After configuring, test the connection in-world. For a relay, enter its URL under "API Address" and choose or enter a model name containing deepseek under "Chat Model".`],
+  [`打开模组配置，填写 DeepSeek API Key。API 地址留空时使用官方 https://api.deepseek.com，使用中转站时再填写；聊天模型默认 deepseek-flash，可在“聊天模型”里刷新列表选择或手动填写带 deepseek 标识的模型名。`, `Open mod config and fill in your DeepSeek API Key. Leave the API address empty to use the official https://api.deepseek.com, or enter a relay address; the chat model defaults to deepseek-flash and can be picked from Refresh Models or typed manually (the name must contain deepseek).`],
+  [`连接异常时，先确认 API Key 没有多余空格，检查网络、API 地址和聊天模型名（必须带 deepseek 标识）。网络较慢时可把回复等待时间调大，回复被截断时可调高回复长度上限。聊天面板中失败的回复可以重试，正在等待的回复可以取消。`, `If the connection fails, first confirm the API Key has no extra spaces and check the network, API address, and chat model name (which must contain deepseek). Increase the reply timeout on slow networks, or raise the reply token limit if replies are cut off. Failed replies can be retried and pending replies can be canceled in the chat panel.`],
   [`接口地址`, `API Endpoint`],
-  [`固定为 https://api.deepseek.com。`, `Fixed at https://api.deepseek.com.`],
-  [`不需要手动填写。`, `No manual entry needed.`],
-  [`检查 API Key、网络状态和等待时间。可在聊天面板中重试。`, `Check the API Key, network status, and timeout. You can retry in the chat panel.`],
+  [`留空时使用官方 https://api.deepseek.com。`, `Leave empty to use the official https://api.deepseek.com.`],
+  [`使用中转站时填写其 API 地址，通常以 /v1 结尾；只支持 http:// 或 https://。`, `For a relay, enter its API address (usually ending in /v1); only http:// and https:// are supported.`],
+  [`检查 API Key、网络状态、API 地址、聊天模型名（必须带 deepseek 标识）和等待时间。可在聊天面板中重试。`, `Check the API Key, network status, API address, chat model name (must contain deepseek), and timeout. You can retry in the chat panel.`],
   [`挖矿或钓鱼时，会额外留一只小鲸在玩家身边帮忙捡掉落物；它不参与任务，也不能骑乘。`, `During mining or fishing, an extra small whale stays by the player to help collect drops; it does not join the task and cannot be mounted.`],
   [`挖矿或钓鱼时，还会额外留一只拾取小鲸在玩家身边，只负责跟随和捡掉落物，不参与采掘/钓鱼，也不能当坐骑。`, `During mining or fishing, an extra pickup whale stays near the player. It only follows and collects drops — it never mines, fishes, or acts as a mount.`],
   [`任务结束或召回时，返程速度会随距离提高，靠近玩家或大鲸鱼后恢复正常。`, `When a task ends or the whale is recalled, the trip home speeds up with distance and eases back to normal as it reaches the player or the main whale.`],
@@ -4434,6 +4438,16 @@ const I18N_EXTRA_DATA = new Map([
   [`数值越高，钓鱼等待越短。`, `Higher values mean shorter fishing waits.`],
   [`回声鲸钓鱼太慢`, `Echo Whale Fishing Too Slow`],
   [`在配置里把“回声鲸钓鱼速度”调高，默认 1.5，最高 2；数值越高，两次渔获之间的等待越短。`, `Raise "Echo Whale Fishing Speed" in mod config (default 1.5, max 2). Higher values shorten the wait between catches.`],
+  [`聊天模型`, `Chat Model`],
+  [`默认 deepseek-flash；可在配置里刷新中转站模型列表或手动填写。`, `Default: deepseek-flash. With a relay, refresh its model list or type a model name manually.`],
+  [`模型名必须带 deepseek 标识，GPT 等其它模型会被拒绝。`, `The model name must contain deepseek; other models such as GPT are rejected.`],
+  [`回复长度上限`, `Reply Token Limit`],
+  [`单次回复最多生成的 token，范围 64 到 1024。`, `Maximum tokens generated per reply, range 64 to 1024.`],
+  [`默认 320；数值越大回复可能越长，达到上限会提示可以继续接着说。`, `Default 320; higher values allow longer replies, and the reply notes that you can ask her to continue when the limit is hit.`],
+  [`想用中转站 / 自定义接口`, `Want to Use a Relay / Custom API`],
+  [`在模组配置的“API 地址”里填写中转站地址（留空为官方 https://api.deepseek.com），再到“聊天模型”里点“刷新模型列表”选择或手动填写带 deepseek 标识的模型名；只接受 DeepSeek 聊天模型。`, `Enter the relay URL under "API Address" in mod config (leave empty for the official https://api.deepseek.com), then click "Refresh Models" under "Chat Model" or type a model name containing deepseek; only DeepSeek chat models are accepted.`],
+  [`回复被截断或太短`, `Reply Truncated or Too Short`],
+  [`回复长度由配置的“回复长度上限（token）”控制，默认 320，范围 64 到 1024；达到上限时回复末尾会提示可以继续接着说。`, `Reply length is controlled by "Reply Token Limit" in mod config (default 320, range 64 to 1024); when the limit is reached, the reply ends with a note that you can ask her to continue.`],
 ]);
 
 I18N_EXTRA_DATA.forEach((value, key) => {
