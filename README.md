@@ -11,7 +11,11 @@
 
 一个严格面向 Terraria 单人模式的 tModLoader 陪伴型模组，不支持多人模式。
 
-模组加入了 DeepSeek、花精灵和回声鲸三位伙伴，并提供 AI 聊天与记忆、离线 Terraria Wiki 查询、药草园管理、采掘、钓鱼、物品拾取和战斗辅助等功能。
+模组加入了 DeepSeek、花精灵和回声鲸三位伙伴，并提供 AI 聊天与记忆、离线 Terraria Wiki 查询、药草园管理、采掘、钓鱼、物品拾取、物品浏览器、玩家属性面板、Boss 指针和战斗辅助等功能。
+
+DeepSeek 聊天使用客户端配置的 API Key、API 地址和聊天模型：API 地址留空时使用官方 DeepSeek 接口，也可以填写中转站地址并刷新、选择带 `deepseek` 标识的聊天模型。Wiki 查询模式是本地离线直答，不需要填写 API Key。
+
+离线 Wiki 索引面向 Terraria PC 版，当前索引由 Terraria Wiki 中文站 API 同步到 2026-10-20；更新工具只在构建时联网，游戏运行时读取本地资料。
 
 [详细介绍与使用说明](https://AquanSpring.github.io/DeepseekNPC-Wiki/)
 

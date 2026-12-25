@@ -3093,7 +3093,7 @@ body::before {
               <div class="meta-tag">城镇 NPC / 对话核心</div>
               <h3 data-i18n="roles.deepseek.name">DeepSeek</h3>
               <ul class="feature-list">
-                <li data-i18n="roles.deepseek.f1">入住后提供闲聊、聊天、连接检查和人物设定入口。</li>
+                <li data-i18n="roles.deepseek.f1">入住后提供闲聊、聊天、连接检查、人物设定和“快乐度”入口；快乐度会按住处、是否离家太远、附近邻居和宠物给出说明。</li>
                 <li data-i18n="roles.deepseek.f2">对话会积累聊天历史、长期记忆总结，以及她对玩家的关系印象。</li>
                 <li data-i18n="roles.deepseek.f3">内置离线 Terraria Wiki 查询，可查配方、掉落、Boss、宠物、坐骑、饰品、钓鱼和物品用途。</li>
                 <li>附近出现敌怪时会自动召唤一把剑协助攻击，也能把辅助攻击、Boss 指示、胜利称赞和鼠标皮肤这些联动能力串起来。</li>
@@ -3166,8 +3166,8 @@ body::before {
 
           <article class="system-card">
             <h3 data-i18n="systems.combat.name">辅助攻击</h3>
-            <p><span class="inline-badge">战斗联动</span>开启后，会由战斗小鲸鱼给玩家提供自动锁敌与自动瞄准能力，范围内按当前武器逻辑出手。</p>
-            <p>自动索敌和手动索敌已经拆得更清楚：默认按原逻辑找目标，玩家用真实鼠标右键手动点选时，则优先按玩家指定目标锁定。</p>
+            <p><span class="inline-badge">战斗联动</span>开启后，会由战斗小鲸鱼给玩家提供自动锁敌与自动瞄准能力，范围内按当前武器逻辑出手；召唤法杖、鞭子和直接射击的召唤伤害武器都会按各自的武器逻辑处理。</p>
+            <p>自动索敌和手动索敌已经拆得更清楚：默认按原逻辑找目标，开启后可用真实鼠标右键点击敌怪手动锁定，再次右键同一目标解除锁定；按住 Ctrl 右键点击“辅助攻击”按钮可清空辅助攻击学习数据。</p>
           </article>
 
           <article class="system-card">
@@ -3177,14 +3177,20 @@ body::before {
           </article>
 
           <article class="system-card">
+            <h3 data-i18n="systems.stats.name">玩家属性面板</h3>
+            <p><span class="inline-badge">属性速查</span>按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮，就能按近战、远程、魔法、召唤、其他五类查看当前实时属性；不需要 NPC 入住，也不需要 API Key。</p>
+            <p>面板只读取当前装备、增益和召唤物状态，不会修改角色数据；关闭后会回到打开前的聊天或记忆面板。按钮位置可在配置中调整。</p>
+          </article>
+
+          <article class="system-card">
             <h3 data-i18n="systems.reforge.name">哥布林重铸优化</h3>
             <p><span class="inline-badge">强化界面</span>重铸时可以直接选择目标词缀，并自动持续重铸直到命中。</p>
             <p>词缀列表还会按综合评分排序，把更强、更值得追的词缀优先排到前面，减少来回翻找。</p>
           </article>
 
           <article class="system-card">
-            <h3 data-i18n="systems.boss.name">Boss 指示、胜利称赞与视觉联动</h3>
-            <p><span class="inline-badge">陪伴感</span>Boss 指示负责把战斗目标更明确地抬出来，胜利称赞则把打完后的情绪收束补齐。</p>
+            <h3 data-i18n="systems.boss.name">Boss 指针（Boss 指示）、胜利称赞与视觉联动</h3>
+            <p><span class="inline-badge">陪伴感</span>Boss 指针会在玩家周围显示指向箭头和 Boss 头像，同一时间只指向优先级最高、距离最近的一个 Boss；打开全屏地图时隐藏，天界柱和部分事件敌怪不会显示指针，也可在配置中用“显示 Boss 指针”关闭。胜利称赞会在 Boss 击败后在屏幕上方随机弹出一条庆祝台词，配独立庆祝头像，把打完后的情绪收束补齐。</p>
             <p>另外还有可开关的鼠标皮肤和辅助攻击 HUD，把“这个世界确实被某个伙伴接管了一部分体验”的感觉做出来。</p>
           </article>
         </div>
@@ -3284,6 +3290,7 @@ body::before {
           <article class="note-card">
             <h3 data-i18n="notes.tools.name">工具功能边界</h3>
             <p>物品浏览器、地图右键传送这类内容更偏工具 / 测试用途，其中地图右键传送需要配置中的作弊模式。</p>
+            <p>玩家属性面板是只读的实时属性速查，不需要 NPC 入住或 API Key；它存在只是方便查看当前角色状态，不会修改属性数据。</p>
             <p>它们存在的意义是提高单人世界的整理效率，不是把整个模组做成纯测试面板。</p>
           </article>
 
@@ -3301,6 +3308,7 @@ body::before {
             <h3 data-i18n="notes.config.name">填写 Key 与接口配置</h3>
             <p data-i18n="notes.config.d1">聊天和依赖聊天接口的功能需要先在模组配置里填写 DeepSeek API Key，并保持网络畅通；查 Wiki 完全在本地完成，不需要 API Key，断网也能使用。</p>
             <p data-i18n="notes.config.d2">配置完成后再进世界测试连接。使用中转站时可在“API 地址”填写接口地址，在“聊天模型”选择或填写带 deepseek 标识的模型名。</p>
+            <p data-i18n="notes.config.d3">成功连接 DeepSeek 后，玩家身边会环绕一颗青色晶体，作为当前 API 配置已连接的提示。</p>
           </article>
         </div>
       </section>
@@ -3321,7 +3329,7 @@ body::before {
         <div class="manual-content show-cover" id="manualContent">
         <section class="manual-cover">
           <h3 data-i18n="manual.cover.title">DeepseekNPC Mod 介绍手册</h3>
-          <p data-i18n="manual.cover.desc">DeepseekNPC 在 Terraria 的单人世界中加入 DeepSeek 城镇 NPC、花精灵城镇宠物和回声鲸随行内容。它把陪伴式闲聊、离线 Wiki 查询、长期记忆、草药园管理、回声鲸挖矿钓鱼、物品浏览器、哥布林目标重铸、DeepSeek 自动召唤剑、Boss 指示、胜利称赞、可选辅助攻击和装饰家具放在同一个模组里，并把聊天、资料和工具功能分成清楚边界。</p>
+          <p data-i18n="manual.cover.desc">DeepseekNPC 在 Terraria 的单人世界中加入 DeepSeek 城镇 NPC、花精灵城镇宠物和回声鲸随行内容。它把陪伴式闲聊、离线 Wiki 查询、长期记忆、草药园管理、回声鲸挖矿钓鱼、物品浏览器、玩家属性面板、哥布林目标重铸、DeepSeek 自动召唤剑、Boss 指针、胜利称赞、可选辅助攻击和装饰家具放在同一个模组里，并把聊天、资料和工具功能分成清楚边界。</p>
           <div class="manual-tags">
             <span data-i18n="manual.cover.tag1">单人模式</span>
             <span data-i18n="manual.cover.tag2">城镇 NPC</span>
@@ -3342,7 +3350,7 @@ body::before {
               <div class="manual-row"><strong>人工智能城镇 NPC</strong><span>人物设定、闲聊、查 Wiki、长期记忆、关系印象、连接检查、快乐度说明和自动召唤剑。</span></div>
               <div class="manual-row"><strong>花精灵城镇宠物</strong><span>抚摸互动、工具管理、24 格收获袋、引领玩家划定草药园、收割并补种成熟或开花草药；管理草药园时会放出三只小仙灵分头帮工。</span></div>
               <div class="manual-row"><strong>回声鲸宠物/坐骑</strong><span>小鱼干召唤；宠物拾取掉落物，左键骑乘穿块移动，右键打开挖矿/钓鱼任务面板；挖矿时主鲸带 3 只小鲸分区采集，任务期间身边还会留 1 只拾取小鲸。</span></div>
-              <div class="manual-row"><strong>工具与辅助</strong><span>物品浏览器、地图右键传送、目标重铸、肖像画、Deepseek玩偶、花精灵人偶、鼠标皮肤、Boss 指示、胜利称赞和辅助攻击 HUD。</span></div>
+              <div class="manual-row"><strong>工具与辅助</strong><span>物品浏览器、玩家属性面板、地图右键传送、目标重铸、肖像画、Deepseek玩偶、花精灵人偶、鼠标皮肤、Boss 指针、胜利称赞和辅助攻击 HUD。</span></div>
             </div>
             <h4>阅读建议</h4>
             <ul class="manual-list">
@@ -3367,6 +3375,7 @@ body::before {
               <div class="manual-row"><strong>花精灵</strong><span>作为城镇宠物入住；可以被抚摸，带工具槽、收获袋、引领和草药园管理。</span><span>只管理已经建好的草药园；不会把空地自动铺成药田。</span></div>
               <div class="manual-row"><strong>回声鲸</strong><span>作为宠物、坐骑和任务伙伴存在；支持搬运掉落物、派遣挖矿和派遣钓鱼。</span><span>骑乘和任务互斥；Boss 在场时不会载玩家。</span></div>
               <div class="manual-row"><strong>物品浏览器与传送</strong><span>按类别浏览、搜索、筛选和排序物品；作弊模式下可生成物品，并允许地图右键传送。</span><span>作弊关闭时仍可浏览，但不能拿取物品或地图传送。</span></div>
+              <div class="manual-row"><strong>玩家属性面板</strong><span>按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮打开；按近战、远程、魔法、召唤、其他五类显示实时属性。</span><span>只读面板，不修改角色数据；不需要 NPC 入住或 API Key。</span></div>
               <div class="manual-row"><strong>目标重铸</strong><span>在哥布林重铸界面旁选择目标词缀，自动重复重铸直到命中、钱不够或物品变化。</span><span>仍按原版价格消耗钱币；不能给当前物品不支持的词缀。</span></div>
               <div class="manual-row"><strong>战斗辅助</strong><span>单人模式下可显示按钮或用“切换辅助攻击”快捷键开启，自动锁定并用当前武器攻击附近敌怪。</span><span>需要配置开启、人工智能已入住；不会走位、换装、整理背包或修改世界。</span></div>
             </div>
@@ -3388,13 +3397,14 @@ body::before {
               <li>花精灵需要一把再生法杖或再生之斧，才能开始管理草药园。</li>
               <li>Deepseek玩偶和花精灵人偶可在商人处购买，价格均为 25 金；放置后是发光家具，并计作房屋光源。</li>
               <li>辅助攻击默认关闭；需要在配置中开启，且单人模式、人工智能已入住后才会显示按钮或响应快捷键。</li>
+              <li>想查看当前属性时，按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮；松开按键或关闭面板即可收起。它不需要 NPC 入住或 API Key，按钮位置可在配置中调整。</li>
             </ol>
             <h4>模型</h4>
             <div class="manual-table cols-3">
               <div class="manual-row manual-table-head"><span>模型</span><span>特点</span><span>建议场景</span></div>
               <div class="manual-row"><strong>DeepSeek Flash</strong><span>聊天模型在模组配置的“聊天模型”里设置，默认 deepseek-flash；使用中转站时可点“刷新模型列表”选择，也可以手动填写模型名。</span><span>模型名必须带 deepseek 标识；GPT、Claude 等其它模型会被拒绝。</span></div>
             </div>
-            <div class="manual-note">连接异常时，先确认 API Key 没有多余空格，检查网络、API 地址和聊天模型名（必须带 deepseek 标识）。网络较慢时可把回复等待时间调大，回复被截断时可调高回复长度上限。聊天面板中失败的回复可以重试，正在等待的回复可以取消。</div>
+            <div class="manual-note">连接异常时，先确认 API Key 没有多余空格，检查网络、API 地址和聊天模型名（必须带 deepseek 标识）。网络较慢时可把回复等待时间调大，回复被截断时可调高回复长度上限。聊天面板中失败的回复可以重试，正在等待的回复可以取消。连接成功后，玩家身边会环绕一颗青色晶体；更换 API 配置后需要重新连接成功才会再次出现。</div>
           </div>
         </details>
 
@@ -3414,7 +3424,7 @@ body::before {
               <div class="manual-row"><strong>选择与复制历史文字</strong><span>在聊天记录中按住鼠标左键拖动选择文字（按 Ctrl+C可复制选中内容）。</span></div>
               <div class="manual-row"><strong>多行输入</strong><span>内容超过可见区域后，可用滚轮或输入框滚动条上下查看；方向键上/下会跨行移动光标。</span></div>
               <div class="manual-row"><strong>点击左上角头像</strong><span>可以查看“她对你的看法”。</span></div>
-              <div class="manual-row"><strong>清空记忆</strong><span>清除当前世界中这个 NPC 所有的聊天历史、摘要、长期记忆和关系画像。</span></div>
+              <div class="manual-row"><strong>重置（清空记忆）</strong><span>闲聊模式下清除当前世界中这个 NPC 所有的聊天历史、摘要、长期记忆和关系画像；查 Wiki 模式下只清空当前 Wiki 查询记录、查询状态和词条高亮缓存。</span></div>
               <div class="manual-row"></div>
             </div>
             <h4>闲聊和查 Wiki 的区别</h4>
@@ -3486,7 +3496,7 @@ body::before {
             <p>花精灵是城镇宠物，不按普通人形 NPC 的生活方式设计。她不会作为战斗目标，主要职责是陪伴、被抚摸、管理草药工具和草药园；没有有效房屋时，她会先按普通城镇 NPC 的方式在附近行走。</p>
             <div class="manual-table">
               <div class="manual-row manual-table-head"><span>功能</span><span>说明</span></div>
-              <div class="manual-row"><strong>抚摸</strong><span>对话按钮中可以抚摸花精灵，会有文字与粒子反馈。</span></div>
+              <div class="manual-row"><strong>抚摸</strong><span>对话按钮中可以抚摸花精灵，会有文字、粒子和对话头像旁的爱心气泡反馈。</span></div>
               <div class="manual-row"><strong>工具管理</strong><span>单槽 UI，放入或取出再生法杖、再生之斧。只要槽内有可用工具，她就能管理草药园。她正在工作（引领或管理草药园）时这个按钮会隐藏，想换工具先暂停或结束任务。</span></div>
               <div class="manual-row"><strong>仙灵帮手</strong><span>管理草药园期间会放出蓝、绿、粉三只小仙灵分头干活。每只仙灵只在自己那片区域巡视，认领一株成熟草药后立刻采下并补种，再去找下一株；收获同样进入她的收获袋。</span></div>
               <div class="manual-row"><strong>收获袋</strong><span>24 格收纳空间；成熟草药、种子和相关收获会先进入她的收获袋，玩家可以全部取出或整理。</span></div>
@@ -3598,19 +3608,29 @@ body::before {
           <div class="manual-chapter-content">
             <div class="manual-table">
               <div class="manual-row manual-table-head"><span>功能</span><span>说明</span></div>
-              <div class="manual-row"><strong>物品浏览器</strong><span>提供按类别浏览、搜索、Mod 过滤、排序和生成物品的界面；作弊关闭时仍可浏览，作弊开启后可拿取或生成。</span></div>
-              <div class="manual-row"><strong>浏览器分类</strong><span>夜明涂料这类涂料归在“油漆工具 &gt; 油漆”；普通染料在“染料”；画笔、漆刷和刮漆器归在涂漆工具或刮漆工具。</span></div>
+              <div class="manual-row"><strong>物品浏览器</strong><span>提供按类别浏览、搜索、Mod 过滤、排序和生成物品的界面；作弊关闭时仍可浏览，作弊开启后点击物品可拿到鼠标、Shift+点击生成一组到背包、右键可单个拿取并可按住连续拿取。</span></div>
+              <div class="manual-row"><strong>浏览器分类</strong><span>夜明涂料这类涂料归在“油漆工具 &gt; 油漆”；普通染料在“染料”；画笔、漆刷和刮漆器归在涂漆工具或刮漆工具；坐骑和矿车分列在“坐骑”“矿车”子分类。</span></div>
+              <div class="manual-row"><strong>玩家属性面板</strong><span>按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮（默认在物品浏览器按钮下方）打开；按近战、远程、魔法、召唤、其他五类显示当前实时属性。关闭后会回到打开前的聊天或记忆面板；它不需要 NPC 入住或 API Key。</span></div>
               <div class="manual-row"><strong>地图右键传送</strong><span>作弊模式下可在地图上右键快速传送。</span></div>
               <div class="manual-row"><strong>目标重铸</strong><span>打开哥布林重铸菜单时出现独立面板；选择目标词缀后自动重铸，命中、钱不够、物品改变或词缀不适用时停止。</span></div>
               <div class="manual-row"><strong>DeepSeek 自动剑</strong><span>人工智能附近约 90×90 格的搜索框内（每个方向约 45 格）有敌怪时自动出现；同一名 DeepSeek 只维持一把剑，没有目标时收回。</span></div>
-              <div class="manual-row"><strong>Boss 指示</strong><span>Boss 存在时显示指向提示，帮助玩家定位目标。</span></div>
-              <div class="manual-row"><strong>胜利称赞</strong><span>Boss 战结束后给出一句短反馈，偏陪伴氛围。</span></div>
-              <div class="manual-row"><strong>辅助攻击</strong><span>可选战斗辅助，按钮或默认 P 的“切换辅助攻击”快捷键开关；默认自动索敌，开启后也可用真实鼠标右键手动点选范围内目标；支持近战、远程、魔法、召唤、鞭子和部分特殊武器。</span></div>
-              <div class="manual-row"><strong>辅助攻击 HUD</strong><span>配置中可选关闭、简洁或完整；完整模式带机甲风格边框、扫描线、目标读数、武器同步和核心遥测。</span></div>
+              <div class="manual-row"><strong>Boss 指针（Boss 指示）</strong><span>Boss 存在时，在玩家周围显示带 Boss 头像的指向箭头；同一时间只指向优先级最高、距离最近的一个目标。支持原版 Boss 与带 Boss 标记的 Mod Boss，多部位 Boss 会合并到核心或头部；天界柱和部分事件敌怪不显示，打开全屏地图时隐藏，也可在配置的“显示 Boss 指针”中关闭。</span></div>
+              <div class="manual-row"><strong>胜利称赞</strong><span>Boss 战结束后在屏幕上方随机弹出一条庆祝台词（共 12 条），配独立庆祝头像和淡入淡出展示，偏陪伴氛围。</span></div>
+              <div class="manual-row"><strong>辅助攻击</strong><span>可选战斗辅助，按钮或默认 P 的“切换辅助攻击”快捷键开关；默认自动索敌，开启后可用真实鼠标右键点击敌怪手动锁定，再次右键同一目标解除锁定；按住 Ctrl 右键点击“辅助攻击”按钮可清空辅助攻击学习数据；支持近战、远程、魔法、召唤法杖、鞭子、直接射击的召唤伤害武器（如 The Stare、Rift Beacon）和部分特殊武器。</span></div>
+              <div class="manual-row"><strong>辅助攻击 HUD</strong><span>配置中可选关闭、简洁或完整；完整模式带机甲风格边框、扫描线、目标读数、武器同步和核心遥测，并在辅助攻击生效时隐藏原版 Boss 血条；HUD 会显示当前武器类别（含“召唤直射”）。</span></div>
               <div class="manual-row"><strong>鼠标皮肤</strong><span>配置中可开关。开启后使用四帧动画鼠标皮肤，带荧光轮廓，播放速度约 0.3 秒一帧。</span></div>
               <div class="manual-row"><strong>装饰家具</strong><span>DeepSeek 肖像画和花精灵肖像画都是 6x6 墙上画作，配方为丝绸 50 + 木材 100，在织布机制作；画作本身弱光下保持明亮，但不计作房屋光源。Deepseek玩偶和花精灵人偶都是 5x6 发光家具，在商人处以 25 金购买，并计作房屋光源。</span></div>
             </div>
-            <div class="manual-note">物品生成、地图传送和辅助攻击属于工具功能。是否启用取决于配置；关闭后不会影响普通聊天、花精灵或回声鲸任务。DeepSeek 自动剑是人工智能自身的附近防卫能力，不等同于配置里的辅助攻击；辅助攻击不会替玩家走位、换装、管理战斗资源、发物品或修改世界。</div>
+            <h4>玩家属性面板显示什么</h4>
+            <div class="manual-table">
+              <div class="manual-row manual-table-head"><span>分类</span><span>显示的属性</span></div>
+              <div class="manual-row"><strong>近战</strong><span>伤害加成、暴击率加成、攻击速度加成、护甲穿透。</span></div>
+              <div class="manual-row"><strong>远程</strong><span>近战同类的四项，另加子弹伤害加成、箭矢伤害加成、特殊弹药伤害加成。</span></div>
+              <div class="manual-row"><strong>魔法</strong><span>近战同类的四项，另加每秒魔力回复和魔力消耗。</span></div>
+              <div class="manual-row"><strong>召唤</strong><span>伤害加成、鞭子速度、护甲穿透、召唤栏（当前 / 上限）和哨兵栏（当前 / 上限）。</span></div>
+              <div class="manual-row"><strong>其他</strong><span>每秒生命回复、防御、最大生命、最大魔力、伤害减免、仇恨和幸运。</span></div>
+            </div>
+            <div class="manual-note">物品生成、地图传送和辅助攻击属于工具功能。是否启用取决于配置；关闭后不会影响普通聊天、花精灵或回声鲸任务。DeepSeek 自动剑是人工智能自身的附近防卫能力，不等同于配置里的辅助攻击；辅助攻击不会替玩家走位、换装、管理战斗资源、发物品或修改世界。玩家属性面板的数值实时读取自当前装备、增益、召唤物与幸运等状态，只用于查看，不会修改角色数据。</div>
           </div>
         </details>
 
@@ -3630,10 +3650,13 @@ body::before {
               <div class="manual-row"><strong>作弊模式</strong><span>影响物品浏览器生成、地图传送等。</span><span>正常游玩关闭，需要测试时开启。</span></div>
               <div class="manual-row"><strong>鼠标皮肤</strong><span>开关四帧动画鼠标替换。</span><span>默认开启，按个人习惯选择。</span></div>
               <div class="manual-row"><strong>物品浏览器按钮</strong><span>可开启右键拖动，并配置 X/Y 坐标。</span><span>按钮挡 UI 时开启拖动。</span></div>
+              <div class="manual-row"><strong>玩家属性按钮右键拖动</strong><span>开启后可在游戏中右键按住玩家属性按钮拖动位置，松开右键后保存到客户端配置。</span><span>按钮挡住界面时开启。</span></div>
+              <div class="manual-row"><strong>玩家属性按钮 X / Y</strong><span>玩家属性按钮的屏幕坐标；设为 -1 时使用默认位置。</span><span>默认在物品浏览器按钮下方。</span></div>
               <div class="manual-row"><strong>回声鲸单次采掘上限</strong><span>范围 0 到 2000，默认 300。</span><span>设为 0 会禁用派遣采掘。</span></div>
               <div class="manual-row"><strong>回声鲸钓鱼速度</strong><span>范围 0.5 到 2，默认 1.5。</span><span>数值越高，钓鱼等待越短。</span></div>
+              <div class="manual-row"><strong>显示 Boss 指针</strong><span>开关 Boss 指针，默认开启。</span><span>不想看到指针或需要清爽画面时关闭。</span></div>
               <div class="manual-row"><strong>辅助攻击</strong><span>开启后可用按钮或“切换辅助攻击”快捷键。</span><span>默认关闭；单人模式使用。</span></div>
-              <div class="manual-row"><strong>辅助攻击科幻滤镜</strong><span>关闭、简洁、完整三档 HUD。</span><span>默认完整；想清爽可选简洁或关闭。</span></div>
+              <div class="manual-row"><strong>辅助攻击科幻滤镜</strong><span>关闭、简洁、完整三档 HUD；完整模式在辅助攻击生效时隐藏原版 Boss 血条。</span><span>默认完整；想清爽或想保留原版血条可选简洁或关闭。</span></div>
               <div class="manual-row"><strong>辅助攻击按钮</strong><span>可开启右键拖动，并配置 X/Y 坐标。</span><span>按钮挡 UI 时开启拖动。</span></div>
             </div>
             <div class="manual-note">这个 Mod 严格面向单人模式，不支持多人模式。对话记忆、宠物任务、花精灵草药园、回声鲸背包和辅助攻击都以本地玩家为核心。</div>
@@ -3671,6 +3694,11 @@ body::before {
               <div class="manual-row"><strong>夜明涂料在哪</strong><span>夜明涂料属于涂料/油漆类，物品浏览器里看“油漆工具 &gt; 油漆”；不要去普通“染料”分类找。</span></div>
               <div class="manual-row"><strong>肖像画能当光源吗</strong><span>两幅肖像画会在弱光下保持明亮显示，但不算房屋光源；需要房屋光源时放 Deepseek玩偶或花精灵人偶。</span></div>
               <div class="manual-row"><strong>辅助攻击按钮不出现</strong><span>确认配置已开启、单人模式、人工智能已入住，且没有打开地图、背包、聊天或设置等界面，也没有正在与 NPC 对话。</span></div>
+              <div class="manual-row"><strong>原版 Boss 血条不显示</strong><span>辅助攻击开启且“辅助攻击科幻滤镜”为完整模式时，会隐藏原版 Boss 血条，由辅助攻击 HUD 显示战斗信息；把滤镜改成简洁或关闭即可恢复原版血条。</span></div>
+              <div class="manual-row"><strong>辅助攻击怎么处理召唤武器</strong><span>召唤法杖按召唤冷却与召唤栏规则处理；鞭子按鞭子处理；直接射击的召唤伤害武器（如 The Stare、Rift Beacon）按持续攻击处理并参与目标预判，不走召唤法杖的冷却与槽位判定。</span></div>
+              <div class="manual-row"><strong>Boss 指针不出现</strong><span>确认配置中的“显示 Boss 指针”已开启，且当前目标属于会被指针识别的 Boss（天界柱和部分事件敌怪不会显示）；打开全屏地图时不会绘制，同一时间只显示一个指向优先级最高、最近目标的指针。</span></div>
+              <div class="manual-row"><strong>玩家属性面板怎么打开</strong><span>按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮；松开按键或点击关闭即可收起。它不需要 NPC 入住或 API Key。</span></div>
+              <div class="manual-row"><strong>玩家属性按钮挡住界面</strong><span>在配置里开启“玩家属性按钮右键拖动”，然后在游戏中右键按住按钮拖动位置，松开右键后会自动保存；也可以直接修改玩家属性按钮 X / Y 坐标。</span></div>
               <div class="manual-row"><strong>DeepSeek 的剑不出现</strong><span>确认人工智能附近约 90×90 格的搜索框内（每个方向约 45 格）有可攻击敌怪；同一名 DeepSeek 只会维持一把剑，没有目标时会自动收回。</span></div>
             </div>
             <div class="manual-note">DeepSeek 闲聊不是 Wiki；花精灵管理的是已建好的草药园；回声鲸挖矿需要目标物块和足够工具强度；回声鲸钓鱼环境在确认时锁定；战斗辅助是辅助工具，不保证替玩家完成战斗。</div>
@@ -3692,6 +3720,7 @@ body::before {
               <div class="manual-row"><strong>想省重铸点击</strong><span>哥布林重铸界面的目标重铸面板。</span></div>
               <div class="manual-row"><strong>想让 DeepSeek 协助清怪</strong><span>让人工智能留在附近；她会搜索附近约 90×90 格的区域（每个方向约 45 格），发现可攻击敌怪时维持一把剑自动追击，Boss 类目标只吃 10% 最终伤害。</span></div>
               <div class="manual-row"><strong>想要战斗瞄准辅助</strong><span>配置开启辅助攻击，再用按钮或默认 P 的“切换辅助攻击”快捷键开关；HUD 可在配置中调节。</span></div>
+              <div class="manual-row"><strong>想随时查看当前属性</strong><span>屏幕上的玩家属性按钮，或按住默认 G 的“按住显示玩家属性”快捷键；面板按近战、远程、魔法、召唤、其他分类显示实时属性。</span></div>
               <div class="manual-row"><strong>想装饰据点</strong><span>DeepSeek 肖像画、花精灵肖像画、Deepseek玩偶、花精灵人偶，以及两位伙伴的房屋布置。</span></div>
             </div>
             <div class="manual-note">这个 Mod 的重点是单人世界中的陪伴、资料和轻量托管。它严格面向单人模式，不支持多人模式，也不替玩家完整托管战斗，不把 NPC 做成无限制世界编辑器。</div>
@@ -3784,7 +3813,7 @@ const I18N_DATA = new Map([
   ['使用说明', 'Usage Notes'],
   // --- Character Cards: DeepSeek ---
   ['人工智能 / 城镇 NPC', 'AI / Town NPC'],
-  ['入住后提供闲聊、聊天、连接检查和人物设定入口。', 'After moving in, provides chat, connection check, and persona settings.'],
+  ['入住后提供闲聊、聊天、连接检查、人物设定和“快乐度”入口；快乐度会按住处、是否离家太远、附近邻居和宠物给出说明。', 'After moving in, provides chat, connection check, persona settings, and a "Happiness" option; the happiness description reflects her housing, distance from home, nearby neighbors, and pets.'],
   ['对话会积累聊天历史、长期记忆总结，以及她对玩家的关系印象。', 'Conversations accumulate chat history, long-term memory summaries, and her impression of the player.'],
   ['内置离线 Terraria Wiki 查询，可查配方、掉落、Boss、宠物、坐骑、饰品、钓鱼和物品用途。', 'Built-in offline Terraria Wiki lookup: recipes, drops, bosses, pets, mounts, accessories, fishing, and item uses.'],
   ['自动维持一把剑在附近索敌；Boss 出现时进行称赞，并可指引 Boss 位置。', 'Auto-maintains a sword that targets nearby enemies; praises on boss victories and can point to boss locations.'],
@@ -3807,7 +3836,7 @@ const I18N_DATA = new Map([
   ['辅助攻击', 'Combat Assist'],
   ['物品浏览器与测试工具', 'Item Browser & Testing Tools'],
   ['哥布林重铸优化', 'Goblin Reforge Optimization'],
-  ['Boss 指示、胜利称赞与视觉联动', 'Boss Pointers, Victory Praise & Visual Effects'],
+  ['Boss 指针（Boss 指示）、胜利称赞与视觉联动', 'Boss Pointers (Boss Indicators), Victory Praise & Visual Effects'],
   // --- Inline Badges (for system card descriptions) ---
   ['资料系统', 'Data System'],
   ['NPC 防卫', 'NPC Defense'],
@@ -3953,7 +3982,7 @@ const I18N_DATA = new Map([
   // --- Manual Chapter 6: Flower Elf ---
   ['花精灵是城镇宠物，不按普通人形 NPC 的生活方式设计。她不会作为战斗目标，主要职责是陪伴、被抚摸、管理草药工具和草药园；没有有效房屋时，她会先按普通城镇 NPC 的方式在附近行走。', 'Flower Elf is a town pet, not designed around the lifestyle of humanoid NPCs. She is not a combat target; her main duties are companionship, being petted, managing herb tools and herb gardens. Without a valid house, she walks around nearby like a normal town NPC.'],
   ['抚摸', 'Petting'],
-  ['对话按钮中可以抚摸花精灵，会有文字与粒子反馈。', 'You can pet Flower Elf through a dialogue button, with text and particle feedback.'],
+  ['对话按钮中可以抚摸花精灵，会有文字、粒子和对话头像旁的爱心气泡反馈。', 'Petting Flower Elf from the dialogue button gives text, particle, and heart-bubble feedback beside her portrait in the dialogue.'],
   ['花精灵不会凭空建设草药园，不会自动铺土、放盆、扩建房间或替玩家规划结构。她的能力集中在"已有草药园的维护"。', 'Flower Elf does not create herb gardens from nothing — she won\'t auto-place soil, pots, expand rooms, or plan structures for the player. Her abilities focus on "maintaining existing herb gardens."'],
   // --- Manual Chapter 7: Echo Whale Overview ---
   ['回声鲸既是宠物，也是坐骑和任务伙伴。平时跟随玩家并搬运掉落物；左键可骑乘，右键打开任务 UI。执行挖矿或钓鱼任务时不能骑乘，Boss 在场时也不会载玩家。', 'Echo Whale is simultaneously a pet, mount, and task companion. It follows the player and carries drops normally; left-click to mount, right-click to open the task UI. Cannot be mounted while performing mining or fishing tasks, and won\'t carry the player when a boss is present.'],
@@ -4137,7 +4166,7 @@ const I18N_EXTRA_DATA = new Map([
   [`<span class="inline-badge">战斗联动</span>开启后，会由战斗小鲸鱼给玩家提供自动锁敌与自动瞄准能力，范围内按当前武器逻辑出手。`, `<span class="inline-badge">Combat Link</span> When enabled, the combat whale provides automatic enemy locking and auto-aiming, attacking within range according to the current weapon logic.`],
   [`<span class="inline-badge">工具向</span>物品浏览器负责搜索、分类、排序和快速查看，适合测试、查物品和整理思路。`, `<span class="inline-badge">Tool-Oriented</span> The item browser handles search, categories, sorting, and quick inspection, making it useful for testing, item lookup, and planning.`],
   [`<span class="inline-badge">强化界面</span>重铸时可以直接选择目标词缀，并自动持续重铸直到命中。`, `<span class="inline-badge">Upgrade UI</span> During reforging, you can directly choose a target modifier and automatically keep reforging until it hits.`],
-  [`<span class="inline-badge">陪伴感</span>Boss 指示负责把战斗目标更明确地抬出来，胜利称赞则把打完后的情绪收束补齐。`, `<span class="inline-badge">Companion Feel</span> Boss pointers make combat targets clearer, while victory praise closes the fight with a bit of emotional follow-through.`],
+  [`<span class="inline-badge">陪伴感</span>Boss 指针会在玩家周围显示指向箭头和 Boss 头像，同一时间只指向优先级最高、距离最近的一个 Boss；打开全屏地图时隐藏，天界柱和部分事件敌怪不会显示指针。胜利称赞则把打完后的情绪收束补齐。`, `<span class="inline-badge">Companion Feel</span> Boss pointers show a directional arrow with a boss icon around the player, pointing to one boss at a time — the highest-priority, nearest target; they hide while the fullscreen map is open, and celestial pillars and some event enemies are skipped. Victory praise completes the emotional beat after the fight.`],
   [`如果你第一次进这个 mod，最顺的打开方式不是乱点功能，而是按“对话 - 生活 - 采集”这个节奏去接。`, `For a first run, the smoothest approach is not clicking around randomly, but following a rhythm of conversation, daily life, then gathering.`],
   [`给她再生法杖或再生之斧，然后通过引导与划区，把草药园交给她照看。她一开始工作，就会放出蓝、绿、粉三只小仙灵分头采摘补种。这个系统更适合长期挂着跑，而不是一次性点完就忘。`, `Give her a Staff of Regrowth or Regrowth Axe, then use guiding and zoning to let her care for the herb garden. Once she starts working she sends out three little fairies — blue, green, and pink — to pick and replant in parallel. This system works best as a long-running routine, not a one-time click.`],
   [`50个丝绸 + 100木材，在织布机处合成`, `50 Silk + 100 Wood, crafted at a Loom`],
@@ -4294,18 +4323,18 @@ const I18N_EXTRA_DATA = new Map([
   [`地牢水域`, `Dungeon Water`],
   [`击败骷髅王后按地牢水域处理，并压过沙漠误判。`, `After Skeletron is defeated, it is treated as dungeon water and overrides desert misclassification.`],
   [`物品浏览器`, `Item Browser`],
-  [`提供按类别浏览、搜索、Mod 过滤、排序和生成物品的界面；作弊关闭时仍可浏览，作弊开启后可拿取或生成。`, `Provides an interface for category browsing, search, mod filtering, sorting, and item generation. Browsing still works with cheats off; taking or generating items requires cheats on.`],
+  [`提供按类别浏览、搜索、Mod 过滤、排序和生成物品的界面；作弊关闭时仍可浏览，作弊开启后点击物品可拿到鼠标、Shift+点击生成一组到背包、右键可单个拿取并可按住连续拿取。`, `Provides an interface to browse by category, search, filter by mod, sort, and generate items; when cheat mode is off browsing still works, and when it is on, click an item to hold it on the mouse, Shift+click to add a stack to the inventory, and right-click to take one item and hold to repeat.`],
   [`地图右键传送`, `Map Right-Click Teleport`],
   [`作弊模式下可在地图上右键快速传送。`, `In cheat mode, right-click the map to teleport quickly.`],
   [`打开哥布林重铸菜单时出现独立面板；选择目标词缀后自动重铸，命中、钱不够、物品改变或词缀不适用时停止。`, `When the Goblin reforge menu opens, a separate panel appears. After selecting a target modifier, it reforges automatically until it hits, money runs out, the item changes, or the modifier is not applicable.`],
   [`人工智能附近约 90×90 格的搜索框内（每个方向约 45 格）有敌怪时自动出现；同一名 DeepSeek 只维持一把剑，没有目标时收回。`, `Appears automatically when enemies are within an approximately 90×90-tile search box centered on the AI (about 45 tiles in each direction). Each DeepSeek maintains only one sword, which retracts when no target exists.`],
   [`Boss 指示`, `Boss Pointer`],
-  [`Boss 存在时显示指向提示，帮助玩家定位目标。`, `Shows a directional hint when a boss exists, helping the player locate the target.`],
+  [`Boss 存在时，在玩家周围显示带 Boss 头像的指向箭头；同一时间只指向优先级最高、距离最近的一个目标。支持原版 Boss 与带 Boss 标记的 Mod Boss，多部位 Boss 会合并到核心或头部；天界柱和部分事件敌怪不显示，打开全屏地图时隐藏。`, `When a boss is present, shows a directional arrow with the boss icon around the player; only one target is shown at a time — the highest-priority, nearest one. Supports vanilla bosses and modded bosses with a boss flag, resolves multi-part bosses to the core or head, skips celestial pillars and some event enemies, and hides while the fullscreen map is open.`],
   [`胜利称赞`, `Victory Praise`],
   [`Boss 战结束后给出一句短反馈，偏陪伴氛围。`, `Gives a short response after a boss fight, leaning into the companion atmosphere.`],
-  [`可选战斗辅助，按钮或默认 P 的“切换辅助攻击”快捷键开关；默认自动索敌，开启后也可用真实鼠标右键手动点选范围内目标；支持近战、远程、魔法、召唤、鞭子和部分特殊武器。`, `Optional combat assist toggled by a button or the default P "Toggle Combat Assist" hotkey. It auto-targets by default, and when enabled, real right-click can manually select targets in range. Supports melee, ranged, magic, summon, whips, and some special weapons.`],
+  [`可选战斗辅助，按钮或默认 P 的“切换辅助攻击”快捷键开关；默认自动索敌，开启后可用真实鼠标右键点击敌怪手动锁定，再次右键同一目标解除锁定；按住 Ctrl 右键点击“辅助攻击”按钮可清空辅助攻击学习数据；支持近战、远程、魔法、召唤、鞭子和部分特殊武器。`, `Optional combat assist toggled by a button or the default P "Toggle Combat Assist" hotkey; auto-targets by default, and while active you can right-click an enemy to lock it manually and right-click the same target again to release the lock; hold Ctrl and right-click the "Combat Assist" button to clear combat assist learning data; supports melee, ranged, magic, summon, whip, and some special weapons.`],
   [`辅助攻击 HUD`, `Combat Assist HUD`],
-  [`配置中可选关闭、简洁或完整；完整模式带机甲风格边框、扫描线、目标读数、武器同步和核心遥测。`, `Config can set it to off, simple, or full. Full mode includes a mecha-style frame, scanlines, target readout, weapon sync, and core telemetry.`],
+  [`配置中可选关闭、简洁或完整；完整模式带机甲风格边框、扫描线、目标读数、武器同步和核心遥测，并在指向普通 Boss 时隐藏重复的原版 Boss 血条。`, `Configurable as Off, Simple, or Full; Full mode has the mecha-style frame, scanlines, target readout, weapon sync, and core telemetry, and hides the duplicate vanilla boss bar while showing a plain boss.`],
   [`鼠标皮肤`, `Cursor Skin`],
   [`配置中可开关。开启后使用四帧动画鼠标皮肤，带荧光轮廓，播放速度约 0.3 秒一帧。`, `Can be toggled in config. When enabled, it uses a four-frame animated cursor skin with a glowing outline, at about 0.3 seconds per frame.`],
   [`DeepSeek 肖像画和花精灵肖像画都是 6x6 墙上画作，配方为丝绸 50 + 木材 100，在织布机制作；Deepseek玩偶和花精灵人偶都是 5x6 发光家具，在商人处以 25 金购买。`, `DeepSeek Portrait and Flower Elf Portrait are 6x6 wall paintings crafted from 50 Silk + 100 Wood at a Loom. Deepseek Doll and Flower Elf Doll are 5x6 glowing furniture bought from the Merchant for 25 gold.`],
@@ -4393,7 +4422,7 @@ const I18N_EXTRA_DATA = new Map([
   [`搜索与换区`, `Search & Relocation`],
   [`地图点亮`, `Map Reveal`],
   [`兜底`, `Fallback`],
-  [`Boss 指示负责把战斗目标更明确地抬出来，胜利称赞则把打完后的情绪收束补齐。`, `Boss pointers make combat targets clearer, while victory praise completes the emotional beat after the fight.`],
+  [`Boss 指针会在玩家周围显示指向箭头和 Boss 头像，同一时间只指向优先级最高、距离最近的一个 Boss；打开全屏地图时隐藏，天界柱和部分事件敌怪不会显示指针。胜利称赞则把打完后的情绪收束补齐。`, `Boss pointers show a directional arrow with a boss icon around the player, pointing to one boss at a time — the highest-priority, nearest target; they hide while the fullscreen map is open, and celestial pillars and some event enemies are skipped. Victory praise completes the emotional beat after the fight.`],
   [`不发送闲聊历史，也不做上下文衔接；每次提问独立处理。`, `Doesn't send chat history or carry any context; every question is handled on its own.`],
   [`中文`, `Chinese`],
   [`使用滚轮、鼠标左键拖动右侧滚动条来浏览较长的聊天记录。`, `Use the mouse wheel or drag the right scrollbar with the left mouse button to browse longer chat history.`],
@@ -4403,7 +4432,7 @@ const I18N_EXTRA_DATA = new Map([
   [`在聊天记录中按住鼠标左键拖动选择文字（按 Ctrl+C可复制选中内容）。`, `Hold the left mouse button and drag in chat history to select text (press Ctrl+C to copy the selection).`],
   [`对上一条回复的内容或回答失败再重新生成一次。`, `Regenerate the previous reply or retry a failed answer.`],
   [`清空记忆`, `Clear Memory`],
-  [`清除当前世界中这个 NPC 所有的聊天历史、摘要、长期记忆和关系画像。`, `Clears all chat history, summaries, long-term memory, and relationship profile for this NPC in the current world.`],
+  [`闲聊模式下清除当前世界中这个 NPC 所有的聊天历史、摘要、长期记忆和关系画像；查 Wiki 模式下只清空当前 Wiki 查询记录、查询状态和词条高亮缓存。`, `In chat mode, clears all chat history, summaries, long-term memory, and the relationship profile for this NPC in the current world; in Wiki mode, only clears the current Wiki query history, query state, and term-highlight cache.`],
   [`点击左上角头像`, `Click the Avatar in the Top-Left Corner`],
   [`物品浏览器负责搜索、分类、排序和快速查看，适合测试、查物品和整理思路。`, `The item browser supports searching, categorizing, sorting, and quick viewing — useful for testing, looking up items, and organizing ideas.`],
   [`让ai代入角色，进行角色扮演`, `Let the AI role-play the character`],
@@ -4411,7 +4440,7 @@ const I18N_EXTRA_DATA = new Map([
   [`聊天和依赖聊天接口的功能需要先在模组配置里填写 DeepSeek API Key，并保持网络畅通；查 Wiki 完全在本地完成，不需要 API Key，断网也能使用。`, `Chat and features that depend on the chat API require a DeepSeek API Key in mod config and a working network; Wiki lookup runs entirely offline, needs no API Key, and works without internet.`],
   [`配置完成后再进世界测试连接。使用中转站时可在“API 地址”填写接口地址，在“聊天模型”选择或填写带 deepseek 标识的模型名。`, `After configuring, test the connection in-world. For a relay, enter its URL under "API Address" and choose or enter a model name containing deepseek under "Chat Model".`],
   [`打开模组配置，填写 DeepSeek API Key。API 地址留空时使用官方 https://api.deepseek.com，使用中转站时再填写；聊天模型默认 deepseek-flash，可在“聊天模型”里刷新列表选择或手动填写带 deepseek 标识的模型名。`, `Open mod config and fill in your DeepSeek API Key. Leave the API address empty to use the official https://api.deepseek.com, or enter a relay address; the chat model defaults to deepseek-flash and can be picked from Refresh Models or typed manually (the name must contain deepseek).`],
-  [`连接异常时，先确认 API Key 没有多余空格，检查网络、API 地址和聊天模型名（必须带 deepseek 标识）。网络较慢时可把回复等待时间调大，回复被截断时可调高回复长度上限。聊天面板中失败的回复可以重试，正在等待的回复可以取消。`, `If the connection fails, first confirm the API Key has no extra spaces and check the network, API address, and chat model name (which must contain deepseek). Increase the reply timeout on slow networks, or raise the reply token limit if replies are cut off. Failed replies can be retried and pending replies can be canceled in the chat panel.`],
+  [`连接异常时，先确认 API Key 没有多余空格，检查网络、API 地址和聊天模型名（必须带 deepseek 标识）。网络较慢时可把回复等待时间调大，回复被截断时可调高回复长度上限。聊天面板中失败的回复可以重试，正在等待的回复可以取消。连接成功后，玩家身边会环绕一颗青色晶体；更换 API 配置后需要重新连接成功才会再次出现。`, `If the connection fails, first confirm the API Key has no extra spaces and check the network, API address, and chat model name (which must contain deepseek). Increase the reply timeout on slow networks, or raise the reply token limit if replies are cut off. Failed replies can be retried and pending replies can be canceled in the chat panel. After a successful connection, a cyan crystal orbits the player; after changing the API settings it reappears only once a new connection succeeds.`],
   [`接口地址`, `API Endpoint`],
   [`留空时使用官方 https://api.deepseek.com。`, `Leave empty to use the official https://api.deepseek.com.`],
   [`使用中转站时填写其 API 地址，通常以 /v1 结尾；只支持 http:// 或 https://。`, `For a relay, enter its API address (usually ending in /v1); only http:// and https:// are supported.`],
@@ -4448,6 +4477,69 @@ const I18N_EXTRA_DATA = new Map([
   [`在模组配置的“API 地址”里填写中转站地址（留空为官方 https://api.deepseek.com），再到“聊天模型”里点“刷新模型列表”选择或手动填写带 deepseek 标识的模型名；只接受 DeepSeek 聊天模型。`, `Enter the relay URL under "API Address" in mod config (leave empty for the official https://api.deepseek.com), then click "Refresh Models" under "Chat Model" or type a model name containing deepseek; only DeepSeek chat models are accepted.`],
   [`回复被截断或太短`, `Reply Truncated or Too Short`],
   [`回复长度由配置的“回复长度上限（token）”控制，默认 320，范围 64 到 1024；达到上限时回复末尾会提示可以继续接着说。`, `Reply length is controlled by "Reply Token Limit" in mod config (default 320, range 64 to 1024); when the limit is reached, the reply ends with a note that you can ask her to continue.`],
+  [`Boss 指针（Boss 指示）`, `Boss Pointer (Boss Indicator)`],
+  [`Boss 指针不出现`, `Boss Pointer Not Showing`],
+  [`确认当前目标属于会被指针识别的 Boss（天界柱和部分事件敌怪不会显示）；打开全屏地图时不会绘制，同一时间只显示一个指向优先级最高、最近目标的指针。`, `Confirm the target is a boss recognized by the pointer (celestial pillars and some event enemies do not show it); it is not drawn while the fullscreen map is open, and only one pointer to the highest-priority, nearest target is shown at a time.`],
+  [`重置（清空记忆）`, `Reset (Clear Memory)`],
+  [`成功连接 DeepSeek 后，玩家身边会环绕一颗青色晶体，作为当前 API 配置已连接的提示。`, `After successfully connecting to DeepSeek, a cyan crystal orbits the player as an indicator that the current API configuration is connected.`],
+  // --- 2026-12-26 update: player stats panel, boss pointer toggle, combat assist HUD, summon direct ---
+  [`<span class="inline-badge">战斗联动</span>开启后，会由战斗小鲸鱼给玩家提供自动锁敌与自动瞄准能力，范围内按当前武器逻辑出手；召唤法杖、鞭子和直接射击的召唤伤害武器都会按各自的武器逻辑处理。`, `<span class="inline-badge">Combat Link</span> When enabled, the combat whale gives the player automatic target locking and auto-aiming, attacking within range according to the current weapon's logic; summon staves, whips, and direct-fire summon-damage weapons each follow their own weapon behavior.`],
+  [`自动索敌和手动索敌已经拆得更清楚：默认按原逻辑找目标，开启后可用真实鼠标右键点击敌怪手动锁定，再次右键同一目标解除锁定；按住 Ctrl 右键点击“辅助攻击”按钮可清空辅助攻击学习数据。`, `Auto-targeting and manual targeting are now more distinct: targets are chosen automatically by default, and while active you can right-click an enemy with the real mouse to lock it manually, then right-click the same target again to release the lock; hold Ctrl and right-click the "Combat Assist" button to clear combat assist learning data.`],
+  [`玩家属性面板`, `Player Stats Panel`],
+  [`属性速查`, `Stat Lookup`],
+  [`<span class="inline-badge">属性速查</span>按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮，就能按近战、远程、魔法、召唤、其他五类查看当前实时属性；不需要 NPC 入住，也不需要 API Key。`, `<span class="inline-badge">Stat Lookup</span> Hold the default G "Hold to Show Player Stats" key, or click the player stats button on screen, to view your current live stats across five categories — melee, ranged, magic, summon, and other. No NPC housing or API key is required.`],
+  [`面板只读取当前装备、增益和召唤物状态，不会修改角色数据；关闭后会回到打开前的聊天或记忆面板。按钮位置可在配置中调整。`, `The panel only reads your current equipment, buffs, and minion state and does not modify character data; closing it returns to the chat or memory panel that was open before. The button position can be adjusted in config.`],
+  [`<span class="inline-badge">陪伴感</span>Boss 指针会在玩家周围显示指向箭头和 Boss 头像，同一时间只指向优先级最高、距离最近的一个 Boss；打开全屏地图时隐藏，天界柱和部分事件敌怪不会显示指针，也可在配置中用“显示 Boss 指针”关闭。胜利称赞会在 Boss 击败后在屏幕上方随机弹出一条庆祝台词，配独立庆祝头像，把打完后的情绪收束补齐。`, `<span class="inline-badge">Companion Feel</span> Boss pointers show a directional arrow with a boss icon around the player, pointing to one boss at a time — the highest-priority, nearest target; they hide while the fullscreen map is open, celestial pillars and some event enemies are skipped, and they can be turned off with "Show Boss Pointer" in config. Victory praise now shows a random celebratory line near the top of the screen after a boss is defeated, with its own celebration portrait, completing the emotional beat after the fight.`],
+  [`玩家属性面板是只读的实时属性速查，不需要 NPC 入住或 API Key；它存在只是方便查看当前角色状态，不会修改属性数据。`, `The player stats panel is a read-only live stat lookup that needs no NPC housing or API key; it exists only to inspect the current character state and does not change stat data.`],
+  [`DeepseekNPC 在 Terraria 的单人世界中加入 DeepSeek 城镇 NPC、花精灵城镇宠物和回声鲸随行内容。它把陪伴式闲聊、离线 Wiki 查询、长期记忆、草药园管理、回声鲸挖矿钓鱼、物品浏览器、玩家属性面板、哥布林目标重铸、DeepSeek 自动召唤剑、Boss 指针、胜利称赞、可选辅助攻击和装饰家具放在同一个模组里，并把聊天、资料和工具功能分成清楚边界。`, `DeepseekNPC adds a DeepSeek town NPC, Flower Elf town pet, and Echo Whale companion content to Terraria's single-player world. It combines companion chat, offline Wiki lookup, long-term memory, herb garden management, Echo Whale mining & fishing, item browser, player stats panel, Goblin targeted reforging, DeepSeek auto-sword, boss pointers, victory praise, optional combat assist, and decorative furniture into one mod — with clear boundaries between chat, info, and tool functions.`],
+  [`物品浏览器、玩家属性面板、地图右键传送、目标重铸、肖像画、Deepseek玩偶、花精灵人偶、鼠标皮肤、Boss 指针、胜利称赞和辅助攻击 HUD。`, `Item browser, player stats panel, map right-click teleport, targeted reforging, portraits, Deepseek Doll, Flower Elf Doll, mouse cursor skin, boss pointers, victory praise, and combat assist HUD.`],
+  [`按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮打开；按近战、远程、魔法、召唤、其他五类显示实时属性。`, `Hold the default G "Hold to Show Player Stats" key or click the player stats button on screen to open it; it shows live stats across five categories — melee, ranged, magic, summon, and other.`],
+  [`只读面板，不修改角色数据；不需要 NPC 入住或 API Key。`, `Read-only panel; does not modify character data, and needs no NPC housing or API key.`],
+  [`想查看当前属性时，按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮；松开按键或关闭面板即可收起。它不需要 NPC 入住或 API Key，按钮位置可在配置中调整。`, `To view current stats, hold the default G "Hold to Show Player Stats" key or click the player stats button on screen; release the key or close the panel to dismiss it. It needs no NPC housing or API key, and the button position can be adjusted in config.`],
+  [`夜明涂料这类涂料归在“油漆工具 > 油漆”；普通染料在“染料”；画笔、漆刷和刮漆器归在涂漆工具或刮漆工具；坐骑和矿车分列在“坐骑”“矿车”子分类。`, `Illuminant Coating goes under "Paint Tools > Paint"; normal dyes under "Dyes"; paintbrushes, paint rollers, and scrapers under painting tools or paint-scraping tools; mounts and minecarts are listed under the separate "Mounts" and "Minecarts" subcategories.`],
+  [`按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮（默认在物品浏览器按钮下方）打开；按近战、远程、魔法、召唤、其他五类显示当前实时属性。关闭后会回到打开前的聊天或记忆面板；它不需要 NPC 入住或 API Key。`, `Hold the default G "Hold to Show Player Stats" key or click the player stats button on screen (below the item browser button by default) to open it; it shows current live stats across five categories — melee, ranged, magic, summon, and other. Closing it returns to the chat or memory panel that was open before; no NPC housing or API key is needed.`],
+  [`Boss 存在时，在玩家周围显示带 Boss 头像的指向箭头；同一时间只指向优先级最高、距离最近的一个目标。支持原版 Boss 与带 Boss 标记的 Mod Boss，多部位 Boss 会合并到核心或头部；天界柱和部分事件敌怪不显示，打开全屏地图时隐藏，也可在配置的“显示 Boss 指针”中关闭。`, `When a boss is present, shows a directional arrow with the boss icon around the player; only one target is shown at a time — the highest-priority, nearest one. Supports vanilla bosses and modded bosses with a boss flag, resolves multi-part bosses to the core or head, skips celestial pillars and some event enemies, hides while the fullscreen map is open, and can be turned off with "Show Boss Pointer" in config.`],
+  [`Boss 战结束后在屏幕上方随机弹出一条庆祝台词（共 12 条），配独立庆祝头像和淡入淡出展示，偏陪伴氛围。`, `After a boss fight, randomly shows one of 12 celebratory lines near the top of the screen with a dedicated celebration portrait and fade-in/fade-out presentation — a companion-atmosphere touch.`],
+  [`可选战斗辅助，按钮或默认 P 的“切换辅助攻击”快捷键开关；默认自动索敌，开启后可用真实鼠标右键点击敌怪手动锁定，再次右键同一目标解除锁定；按住 Ctrl 右键点击“辅助攻击”按钮可清空辅助攻击学习数据；支持近战、远程、魔法、召唤法杖、鞭子、直接射击的召唤伤害武器（如 The Stare、Rift Beacon）和部分特殊武器。`, `Optional combat assist toggled by a button or the default P "Toggle Combat Assist" hotkey; auto-targets by default, and while active you can right-click an enemy with the real mouse to lock it manually, then right-click the same target again to release the lock; hold Ctrl and right-click the "Combat Assist" button to clear combat assist learning data; supports melee, ranged, magic, summon staves, whips, direct-fire summon-damage weapons (such as The Stare and Rift Beacon), and some special weapons.`],
+  [`配置中可选关闭、简洁或完整；完整模式带机甲风格边框、扫描线、目标读数、武器同步和核心遥测，并在辅助攻击生效时隐藏原版 Boss 血条；HUD 会显示当前武器类别（含“召唤直射”）。`, `Configurable as Off, Simple, or Full; Full mode has the mecha-style frame, scanlines, target readout, weapon sync, and core telemetry, and hides the vanilla boss bar while combat assist is active; the HUD also shows the current weapon type, including "Summon Direct".`],
+  [`玩家属性面板显示什么`, `What the Player Stats Panel Shows`],
+  [`分类`, `Category`],
+  [`显示的属性`, `Displayed Stats`],
+  [`近战`, `Melee`],
+  [`远程`, `Ranged`],
+  [`魔法`, `Magic`],
+  [`召唤`, `Summon`],
+  [`其他`, `Other`],
+  [`伤害加成、暴击率加成、攻击速度加成、护甲穿透。`, `Damage bonus, critical chance bonus, attack speed bonus, and armor penetration.`],
+  [`近战同类的四项，另加子弹伤害加成、箭矢伤害加成、特殊弹药伤害加成。`, `The same four melee stats, plus bullet damage bonus, arrow damage bonus, and specialist ammo damage bonus.`],
+  [`近战同类的四项，另加每秒魔力回复和魔力消耗。`, `The same four melee stats, plus mana regeneration per second and mana cost.`],
+  [`伤害加成、鞭子速度、护甲穿透、召唤栏（当前 / 上限）和哨兵栏（当前 / 上限）。`, `Damage bonus, whip speed, armor penetration, minion slots (current / max), and sentry slots (current / max).`],
+  [`每秒生命回复、防御、最大生命、最大魔力、伤害减免、仇恨和幸运。`, `Life regeneration per second, defense, max life, max mana, damage reduction, aggro, and luck.`],
+  [`物品生成、地图传送和辅助攻击属于工具功能。是否启用取决于配置；关闭后不会影响普通聊天、花精灵或回声鲸任务。DeepSeek 自动剑是人工智能自身的附近防卫能力，不等同于配置里的辅助攻击；辅助攻击不会替玩家走位、换装、管理战斗资源、发物品或修改世界。玩家属性面板的数值实时读取自当前装备、增益、召唤物与幸运等状态，只用于查看，不会修改角色数据。`, `Item spawning, map teleport, and combat assist are tool features. Whether they are enabled depends on config; turning them off does not affect normal chat, Flower Elf, or Echo Whale tasks. The DeepSeek auto-sword is the AI's own nearby defense ability and is not the same as the config's combat assist; combat assist does not move, swap gear, manage combat resources, spawn items, or modify the world for the player. Player stats panel values are read live from current equipment, buffs, minions, luck, and similar state; they are for viewing only and do not modify character data.`],
+  [`玩家属性按钮右键拖动`, `Right-drag Player Stats Button`],
+  [`开启后可在游戏中右键按住玩家属性按钮拖动位置，松开右键后保存到客户端配置。`, `When enabled, hold right-click on the player stats button in game to drag it; releasing right-click saves its position to client config.`],
+  [`按钮挡住界面时开启。`, `Enable when the button covers the UI.`],
+  [`玩家属性按钮 X / Y`, `Player Stats Button X / Y`],
+  [`玩家属性按钮的屏幕坐标；设为 -1 时使用默认位置。`, `Screen coordinates of the player stats button; set to -1 to use the default position.`],
+  [`默认在物品浏览器按钮下方。`, `Below the item browser button by default.`],
+  [`显示 Boss 指针`, `Show Boss Pointer`],
+  [`开关 Boss 指针，默认开启。`, `Toggles the boss pointer; on by default.`],
+  [`不想看到指针或需要清爽画面时关闭。`, `Turn off if you do not want the pointer or prefer a cleaner screen.`],
+  [`关闭、简洁、完整三档 HUD；完整模式在辅助攻击生效时隐藏原版 Boss 血条。`, `Three HUD modes — Off, Simple, Full; Full mode hides the vanilla boss bar while combat assist is active.`],
+  [`默认完整；想清爽或想保留原版血条可选简洁或关闭。`, `Full by default; choose Simple or Off for a cleaner screen or to keep the vanilla boss bar.`],
+  [`原版 Boss 血条不显示`, `Vanilla Boss Bar Not Showing`],
+  [`辅助攻击开启且“辅助攻击科幻滤镜”为完整模式时，会隐藏原版 Boss 血条，由辅助攻击 HUD 显示战斗信息；把滤镜改成简洁或关闭即可恢复原版血条。`, `When combat assist is enabled and the combat assist HUD mode is Full, the vanilla boss bar is hidden and combat info is shown in the combat assist HUD; set the HUD mode to Simple or Off to restore the vanilla boss bar.`],
+  [`辅助攻击怎么处理召唤武器`, `How Combat Assist Handles Summon Weapons`],
+  [`召唤法杖按召唤冷却与召唤栏规则处理；鞭子按鞭子处理；直接射击的召唤伤害武器（如 The Stare、Rift Beacon）按持续攻击处理并参与目标预判，不走召唤法杖的冷却与槽位判定。`, `Summon staves use the summon cooldown and minion-slot rules; whips are treated as whips; direct-fire summon-damage weapons (such as The Stare and Rift Beacon) use sustained fire and participate in target prediction, without the summon-staff cooldown or slot checks.`],
+  [`确认配置中的“显示 Boss 指针”已开启，且当前目标属于会被指针识别的 Boss（天界柱和部分事件敌怪不会显示）；打开全屏地图时不会绘制，同一时间只显示一个指向优先级最高、最近目标的指针。`, `Confirm that "Show Boss Pointer" is enabled in config and the target is a boss recognized by the pointer (celestial pillars and some event enemies are skipped); it is not drawn while the fullscreen map is open, and only one pointer to the highest-priority, nearest target is shown at a time.`],
+  [`玩家属性面板怎么打开`, `How to Open the Player Stats Panel`],
+  [`按住默认 G 的“按住显示玩家属性”快捷键，或点击屏幕上的玩家属性按钮；松开按键或点击关闭即可收起。它不需要 NPC 入住或 API Key。`, `Hold the default G "Hold to Show Player Stats" key, or click the player stats button on screen; release the key or click Close to dismiss it. It needs no NPC housing or API key.`],
+  [`玩家属性按钮挡住界面`, `Player Stats Button Covers the UI`],
+  [`在配置里开启“玩家属性按钮右键拖动”，然后在游戏中右键按住按钮拖动位置，松开右键后会自动保存；也可以直接修改玩家属性按钮 X / Y 坐标。`, `Enable "Right-drag Player Stats Button" in config, then hold right-click on the button in game to drag it; releasing right-click saves it automatically. You can also edit the Player Stats Button X / Y coordinates directly.`],
+  [`想随时查看当前属性`, `Want to Check Your Current Stats Anytime`],
+  [`屏幕上的玩家属性按钮，或按住默认 G 的“按住显示玩家属性”快捷键；面板按近战、远程、魔法、召唤、其他分类显示实时属性。`, `The player stats button on screen, or hold the default G "Hold to Show Player Stats" key; the panel shows live stats across melee, ranged, magic, summon, and other categories.`],
+  [`管理草药园期间会放出蓝、绿、粉三只小仙灵分头干活。每只仙灵只在自己那片区域巡视，认领一株成熟草药后立刻采下并补种，再去找下一株；收获同样进入她的收获袋。`, `While managing the herb garden, she sends out three little fairies — blue, green, and pink — to work in separate areas. Each fairy patrols only its own area, harvests a mature herb as soon as it claims one, replants it, then moves on; the harvest also goes into her harvest bag.`],
+  [`她和仙灵不会抢同一株草药：谁先认领就由谁处理，其他方向会直接略过。`, `She and the fairies do not fight over the same herb: whoever claims it first handles it, and the others skip it.`],
 ]);
 
 I18N_EXTRA_DATA.forEach((value, key) => {
